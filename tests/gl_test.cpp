@@ -359,6 +359,31 @@ int main(int argc, char** argv) {
     const size_t done = g_programs.size();
     g_context = nullptr, g_programs.clear();
     CHECK(prepare() == State::ready && g_programs.size() == done);
+
+    // It puts its own walls in them. Back in the first game: the light has that one's again, though they have not changed for it.
+    Light lamp_on = {};
+    lamp_on.v[0][3] = 1;
+    walls::Grid one{}, other{};
+    one.ok = other.ok = true;
+    std::fill(std::begin(one.cell), std::end(one.cell), 1.0f), std::fill(std::begin(other.cell), std::end(other.cell), 2.0f);
+    const GLuint id = g_programs.front().id;
+    const int cells = api.GetUniformLocation(id, ("uTorch[" + std::to_string(shaders::HEAD) + "]").c_str());
+    const auto has = [&] {
+        float v[4] = {};
+        api.GetUniformfv(id, cells, v);
+        return v[0];
+    };
+    show(lamp_on, one);
+    CHECK(cells >= 0 && has() == 1);
+    show({}, one);                                  // (off, as she leaves the game)
+    const auto mine = std::tuple(g_light, g_grid, g_has_grid);
+    g_light = {}, g_grid = {}, g_has_grid = false;      // the other game's copy
+    show(lamp_on, other);
+    CHECK(has() == 2);
+    show({}, other);
+    std::tie(g_light, g_grid, g_has_grid) = mine;
+    show(lamp_on, one);
+    CHECK(has() == 1);
     const int code = finish();
     fflush(stdout);
     TerminateProcess(GetCurrentProcess(), UINT(code));

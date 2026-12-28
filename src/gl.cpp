@@ -329,7 +329,8 @@ void show(const Light& light, const walls::Grid& grid) {
     memcpy(v[shaders::SIDES], grid.side, sizeof grid.side);
     for (const Program& p : g_programs) api.ProgramUniform4fv(p.id, p.torch, walls_too ? shaders::SIZE : shaders::HEAD, v[0]);
     g_light = light;
-    if (walls_too) g_grid = grid, g_has_grid = true;
+    if (walls_too) g_grid = grid;
+    g_has_grid = on;                               // (once it is off, another of the games can give them its own walls)
 }
 
 }  // namespace gl

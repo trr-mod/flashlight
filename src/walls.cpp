@@ -46,7 +46,6 @@ Extra extra(const uint16_t* fd, uint16_t index) {
     return e;
 }
 
-
 struct Sector { bool there = false, edge = false; int low = 0, high = 0, pit = 255, sky = 255, door = -1;
     bool air() const { return low > high || pit != 255 || sky != 255; }
 };      // low <= high: solid
@@ -134,7 +133,7 @@ private:
 }  // namespace
 
 Grid look(const Level& level, int room, int x, int y, int z) {
-    Grid g;
+    Grid g{};
     World w(level);
     if (!level.rooms || !level.floor_data || level.count < 1 || level.count > 4096 || !w.is_room(room)) return g;
     g.x = ((x >> 10) - GRID / 2) * 1024;

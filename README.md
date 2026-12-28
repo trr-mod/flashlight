@@ -48,6 +48,7 @@ driver, the game or the mod changes.
 
 - The walls are those of the level's grid: blocks, floors, ceilings, shut doors. Statues, thin columns, enemies and Lara herself are lit but
   cast no shadow.
+- Walls stop the light up to about 12 blocks from Lara: with *Reach* set higher, beyond that it goes through them.
 - A shut gate stops the light even if it is made of bars. Where two rooms overlap, a little light can get from one to the other.
 - The light is not reflected by water, and does not light things drawn as flat pictures, such as flames and splashes.
 - Enemies do not notice the flashlight.
