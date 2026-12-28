@@ -1,113 +1,128 @@
 # Flashlight
 
-Aggiunge a Lara una torcia elettrica, fissata allo spallaccio dello zaino. Si accende e si spegne con F, con il suo clic, e illumina davvero il
-livello: un fascio stretto e lungo al centro, una luce debole ai lati, ombre dietro i muri. Funziona con la grafica nuova e con quella
-classica. È una mod per TR Mod Loader e **Tomb Raider I-III Remastered**.
+A flashlight for Lara, on the strap of her backpack. Press **F** and it really lights up the level: a long, narrow beam in the middle, a weak light
+to the sides, and shadows behind the walls. For **Tomb Raider I-III Remastered**, with the new and with the classic graphics. A mod for
+[TR Mod Loader](../../../tr-mod-loader).
 
-Versione 0.2.
+<p align="center"><img src="docs/flashlight.gif" width="886" alt="Lara switches the flashlight off and on in Lost Valley, then runs down the corridor, with the new and with the classic graphics side by side"></p>
 
-## Giochi
+Version 1.0.0. For the Steam build 25209630 of the game, on Windows.
 
-| Gioco | Cartella | Stato |
-|---|---|---|
-| Tomb Raider I | `1` | da provare nel gioco |
-| Tomb Raider II | `2` | funziona, provata nel gioco (build Steam 25209630) |
-| Tomb Raider III | `3` | la 0.1 parte nel gioco, la 0.2 è da provare |
+**[Download](../../releases/latest)** · [Install](#install) · [Use](#use) · [Limits](#limits) · [How it works](#how-it-works)
 
-## Installare
+## Install
 
-Scarica lo zip dell'ultima versione dalle [Release](../../releases/latest) ed estrailo in una cartella qualsiasi, non in quella del gioco.
+You need [TR Mod Loader](../../../tr-mod-loader) **1.0.0 or later** first. Then, with the game closed:
 
-Serve prima **TR Mod Loader 0.10.0 o successivo** (repository `tr-mod-loader`). Poi, a gioco chiuso:
+1. Download the zip from [Releases](../../releases/latest) and extract it anywhere but in the game's folder.
+2. Copy what is in `dist\1` into the game's folder `1` for Tomb Raider I, `dist\2` into `2` for II, `dist\3` into `3` for III. `flashlight.dll` ends up
+   in `mods`.
+3. Start the game, press F11, open **Loader and mods** and switch on `flashlight.dll`.
+4. Start the game again.
 
-1. copia il contenuto di `dist\1` nella cartella `1` del gioco per Tomb Raider I, quello di `dist\2` nella `2` per il II
-   e quello di `dist\3` nella `3` per il III: `flashlight.dll` finisce in `mods`;
-2. avvia il gioco, premi F11, apri "Loader e mod" e accendi `flashlight.dll`;
-3. riavvia il gioco.
+## Use
 
-## Usare
+Press F while you play to switch the lamp on and off. It is always off when the game starts. For the rest press F11 and open the page
+**Flashlight**:
 
-Con F, mentre giochi, la torcia si accende e si spegne. All'avvio del gioco è sempre spenta. Con F11, alla pagina "Torcia":
+<p align="center"><img src="docs/colours.gif" width="640" alt="The flashlight's page in the menu: the light goes through its seven colours"></p>
 
-| Voce | |
+| Setting | |
 |---|---|
-| Luce | accende e spegne la torcia, come il tasto |
-| Tasto | all'inizio F |
-| Spalla | sinistra o destra |
-| Luminosità | dal 25 al 200% |
-| Portata (blocchi) | fin dove arriva il fascio, da 4 a 20; un blocco è lungo come i grandi cubi su cui Lara si arrampica |
-| Luce ai lati | quanto è forte la luce intorno al fascio; 0% = solo il fascio |
-| Colore | caldo, neutro, freddo, rosso, verde, blu o viola |
-| Segue la visuale in alto e in basso | la torcia si inclina con la telecamera; spento, si muove solo con Lara |
-| I muri fermano la luce | spento, la luce attraversa i muri: da provare se ci sono zone buie dove non dovrebbero esserci |
-| Clic dell'interruttore | il volume del clic; 0% = nessun suono |
-| Stato | se la luce è entrata nella grafica del gioco; se no, il motivo è in `loader.log` |
+| Light | switches the lamp on and off, like its key |
+| Key | F at first |
+| Shoulder | left or right |
+| Brightness | from 25 to 200% |
+| Reach (blocks) | how far the beam gets, from 4 to 20; a block is as long as the big cubes Lara climbs |
+| Light to the sides | how strong the light round the beam is; 0% = only the beam |
+| Colour | warm, neutral, cold, red, green, blue or purple |
+| Follows the view up and down | the lamp tilts with the camera; off, it only moves with Lara |
+| Walls stop the light | off, the light goes through walls: try it if there are dark patches where there should be none |
+| Click of the switch | how loud the click is; 0% = no sound |
+| State | whether the light could be added to the game's graphics; if not, `loader.log` says why |
 
-La prima volta che si entra in un livello il gioco può fermarsi per uno o due secondi: la scheda grafica prepara gli shader con la luce.
-Poi se li ricorda, finché non cambiano il driver, il gioco o la mod.
+The first time you enter a level the game may stop for a second or two while the graphics card prepares the light. It then remembers, until the
+driver, the game or the mod changes.
 
-### Limiti
+## Limits
 
-- I muri sono quelli della griglia del livello (blocchi, pavimenti, soffitti, porte chiuse): statue, colonne sottili, nemici e Lara
-  stessa ricevono la luce ma non fanno ombra.
-- Un cancello chiuso ferma la luce anche se è fatto di sbarre. Dove due stanze si sovrappongono un po' di luce può passare da una all'altra.
-- La luce non si riflette sull'acqua, e non illumina gli oggetti disegnati come immagini piatte (fiamme, spruzzi).
-- I nemici non si accorgono della torcia.
+- The walls are those of the level's grid: blocks, floors, ceilings, shut doors. Statues, thin columns, enemies and Lara herself are lit but
+  cast no shadow.
+- A shut gate stops the light even if it is made of bars. Where two rooms overlap, a little light can get from one to the other.
+- The light is not reflected by water, and does not light things drawn as flat pictures, such as flames and splashes.
+- Enemies do not notice the flashlight.
 
-## Come funziona
+## How it works
 
-La mod non modifica nessun file. In memoria aggiunge la luce ai 32 tipi di shader con cui il gioco disegna stanze, oggetti e personaggi
-(`src\shaders.cpp`), e li fa ricompilare al loro posto (`src\gl.cpp`); a torcia spenta l'immagine è identica a quella del gioco. A ogni
-fotogramma dice loro dov'è la torcia e dove punta (`src\beam.cpp`), e quali settori intorno a Lara sono pieni (`src\walls.cpp`).
+The mod changes no file. In memory, it adds the light to the 32 kinds of shaders the game draws rooms, objects and characters with
+(`src\shaders.cpp`) and has them compiled again (`src\gl.cpp`). With the lamp off the picture is identical to the game's. At every frame it tells
+them where the lamp is and where it points (`src\beam.cpp`), and which sectors round Lara are solid (`src\walls.cpp`).
 
-## Lingue
+## Languages
 
-Nel codice i testi sono in inglese; le traduzioni sono in `lang\`, un file per lingua con righe `inglese = traduzione`, per
-tutte le lingue del gioco. Il loader li mostra nella lingua del gioco. `build.ps1` controlla che i testi corrispondano al codice.
+The mod speaks the 20 languages of the game and follows the one chosen there. The translations have not been reviewed by native speakers yet:
+corrections are welcome.
 
-## Compilare
+## For developers
 
-Serve solo PowerShell 7.
+<details>
+<summary><b>Building</b></summary>
 
-    .\build.ps1          # crea flashlight.dll in dist\1\mods, dist\2\mods e dist\3\mods
-    .\build.ps1 -Test    # la crea ed esegue le prove
+All you need is PowerShell 7.
 
-Il compilatore è quello di `tr-mod-loader`, se quella repository è nella cartella accanto e l'ha già scaricato; altrimenti
-viene scaricato in `.toolchain\` (circa 180 MB, 700 su disco). Non installa nulla: per toglierlo basta cancellare la cartella.
+    .\build.ps1          # makes flashlight.dll in dist\1\mods, dist\2\mods and dist\3\mods
+    .\build.ps1 -Test    # makes it and runs the tests
 
-Le prove controllano la torcia in una partita simulata, i muri in tutti i livelli dei tre giochi (quello che da un punto
-si vede davvero, contro quello che la luce raggiunge), la luce negli shader del gioco con la
-scheda grafica di questo computer, e caricano la mod nel loader compilato. Servono il gioco (la sua cartella viene solo letta) e
-`tr-mod-loader` compilato; se manca qualcosa viene saltato. La prova della luce lascia in `build\run-...\gl` delle immagini da guardare:
-l'inizio delle Caverne, con pietre finte sulle pareti vere, a torcia spenta (`dark.bmp`), accesa (`light.bmp`) e nei vari colori.
+The compiler is the one of `tr-mod-loader`, if that repository is in the folder beside this one and already has it. Otherwise it is downloaded
+into `.toolchain\` (about 180 MB, 700 on disk). It installs nothing: to get rid of it, delete the folder.
 
-`sdk\` è una copia di quella del loader. Per aggiornarla, con le due repository affiancate: `.\tools\update-sdk.ps1`. Una mod
-compilata con un SDK più nuovo del loader installato non parte, e il menu lo dice.
+The tests check the lamp in a simulated game, the walls in all the levels of the three games, and the light in the game's shaders on this PC's graphics card; they leave pictures to look at in `build\run-...\gl`. The game's folder is only read. What needs the game, or `tr-mod-loader` built beside this repository, is skipped if it is not there.
 
-## Pubblicare una versione
+`sdk\` is a copy of the loader's. To update it, with the two repositories side by side: `.\tools\update-sdk.ps1`. A mod built with a newer SDK than
+the loader installed does not start, and the menu says so.
 
-1. Cambia la versione in `src\flashlight.cpp` (`TRML_MOD`), in `src\flashlight.rc` (due volte) e in questo README ("Versione ..."): se non coincidono, `build.ps1` si ferma e lo dice.
-2. Prova con `.\build.ps1 -Test` e nel gioco: su GitHub il gioco non c'è, e le prove che ne hanno bisogno vengono saltate.
-3. Fai il commit e il push su `main`.
+</details>
 
-GitHub compila, esegue le altre prove e pubblica la versione tra le [Release](../../releases), con il tag `v<versione>`, lo zip di
-`dist` e l'elenco dei commit dalla versione precedente. Un push che non cambia la versione non pubblica nulla. Il lavoro è in
-[release.yml](.github/workflows/release.yml); lo stesso zip si fa qui con `.\tools\package.ps1`, che lo mette in `build\`.
+<details>
+<summary><b>Translations</b></summary>
 
-## Cartelle
+The texts are in English in the code; the translations are in `lang\`, a file for each language with lines `English = translation`. They are put into
+the DLL when building, and `build.ps1` checks that they match the code.
+
+</details>
+
+<details>
+<summary><b>Publishing a version</b></summary>
+
+1. Change the version in `src\flashlight.cpp` (`TRML_MOD`), in `src\flashlight.rc` (twice) and in this README ("Version ..."). If they differ, `build.ps1`
+   stops and says so.
+2. Try it with `.\build.ps1 -Test` and in the game: GitHub does not have the game, so there the tests that need it are skipped.
+3. Commit, and push to `main`.
+
+GitHub then builds it, runs the other tests and publishes the version on the Releases page, with the tag `v<version>`, the zip of `dist` and the
+commits since the last version. A push that does not change the version publishes nothing. `.\tools\package.ps1` makes the same zip here, in `build\`.
+
+</details>
+
+<details>
+<summary><b>Folders</b></summary>
 
 | | |
 |---|---|
-| `src` | la mod |
-| `lang` | le traduzioni |
-| `sdk` | l'interfaccia con il loader |
-| `tests` | le prove |
-| `tools` | il compilatore, il controllo delle traduzioni, la versione e lo zip, `update-sdk.ps1` |
+| `src` | the mod; the addresses of the games are in `games.h` |
+| `lang` | the translations |
+| `sdk` | the interface with the loader |
+| `tests` | the tests |
+| `tools` | the compiler, the check of the translations, the version and the zip, `update-sdk.ps1` |
+| `docs` | the pictures of this page |
 
-## Crediti
+</details>
 
-Gli indirizzi di Tomb Raider I vengono in parte da Tomb Raider Remastered Remastered (linerec, MIT).
+## Credits
 
-## Licenza
+Part of the addresses of Tomb Raider I come from [Tomb Raider Remastered Remastered](https://github.com/linerec/tr1-remastered-remastered) by
+[linerec](https://github.com/linerec) (MIT). Thank you for publishing it as open source!
 
-Da scegliere. I file di `sdk` vengono da TR Mod Loader e sono MIT: vedi `sdk\LICENSE`.
+## Licence
+
+[MIT](LICENSE). Not affiliated with or endorsed by the publishers and developers of the game.
