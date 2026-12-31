@@ -1,24 +1,31 @@
 # TRR Mod: Flashlight
 
-A flashlight on Lara's backpack strap for **Tomb Raider I-III Remastered**. Press **F** and it really lights up the level: a long beam, a
+A flashlight on the strap of Lara's backpack for **Tomb Raider I-III Remastered**. Press **F** and it really lights up the level: a long beam, a
 soft glow around it and shadows behind the walls. Seven colours, adjustable brightness and reach, with both the new and the classic graphics.
 Requires [TRR Mod: Loader](https://github.com/trr-mod/loader).
 
 <p align="center"><img src="docs/flashlight.gif" width="886" alt="Lara switches the flashlight off and on in Lost Valley, then runs down the corridor, with the new and with the classic graphics side by side"></p>
 
-Version 1.1.0. For the Steam and GOG versions of the game on Windows (Steam build 25209630, GOG build 60089001912254513).
+Version 1.1.1. For the Steam and GOG versions of the game on Windows (Steam build 25209630, GOG build 60089001912254513). Other versions, such as the one from the
+Epic Games Store, are not supported yet.
 
 **[Download](https://github.com/trr-mod/flashlight/releases/latest)** · [Install](#install) · [Use](#use) · [Limits](#limits) · [How it works](#how-it-works)
 
 ## Install
 
-You need [TRR Mod: Loader](https://github.com/trr-mod/loader) **1.1.0 or later** installed first. Then, with the game closed:
+You need [TRR Mod: Loader](https://github.com/trr-mod/loader) **1.1.0 or later** installed first. The steps are the same for Steam and GOG. With the game closed:
 
 1. Download the zip from [Releases](https://github.com/trr-mod/flashlight/releases/latest) and extract it anywhere outside the game's folder.
-2. Copy the contents of `dist\1` into the game's folder `1` for Tomb Raider I, `dist\2` into `2` for II and `dist\3` into `3` for III: you only
-   need the games you play. `flashlight.dll` ends up in their `mods` folder.
+2. Copy the contents of `dist\1` into the game's folder `1` for Tomb Raider I, `dist\2` into `2` for II and `dist\3` into `3` for III. You only
+   need to do this for the games you play. `flashlight.dll` ends up in their `mods` folder.
 3. Start the game, press **F11**, open **Loader and mods** and switch on `flashlight.dll`.
 4. Restart the game.
+
+| | |
+|---|---|
+| **Update** | With the game closed, copy the new `flashlight.dll` over the old one in each `mods` folder. Your settings are kept. If you are coming from 1.0.0, update the loader to 1.1.0 first. |
+| **Switch it off** | Press F11, open **Loader and mods**, switch off `flashlight.dll` and restart the game. |
+| **Uninstall** | With the game closed, delete `flashlight.dll` from the `mods` folders. Your settings are in `mods\flashlight.ini`: delete it too if you do not want to keep them. The mod leaves nothing else behind. |
 
 ## Use
 
@@ -34,24 +41,24 @@ the menu (F11):
 | Shoulder | left or right |
 | Brightness | from 25 to 200% |
 | Reach (blocks) | how far the beam gets, from 4 to 20; a block is as long as the big cubes Lara climbs |
-| Light to the sides | how strong the light round the beam is; 0% = only the beam |
+| Light to the sides | how strong the light around the beam is; 0% = the beam alone |
 | Colour | warm, neutral, cold, red, green, blue or purple |
-| Follows the view up and down | the lamp tilts with the camera; off, it only moves with Lara |
-| Walls stop the light | off, the light goes through walls: try it if there are dark patches where there should be none |
+| Follows the view up and down | on, the lamp tilts with the camera; off, it only moves with Lara |
+| Walls stop the light | off, the light goes through walls: try it if you see dark patches where there should be none |
 | Click of the switch | how loud the click is; 0% = no sound |
-| State | whether the light could be added to the game's graphics; if not, `loader.log` says why |
+| State | says whether the light could be added to the game's graphics; if it could not, `loader.log` says why |
 
 The first time you enter a level, the game may freeze for a second or two while the graphics card prepares the light. After that it is
-remembered, until the driver, the game or the mod is updated.
+remembered, until the graphics driver, the game or the mod is updated.
 
 ## Limits
 
 - Shadows come from the level's own blocks: walls, floors, ceilings and shut doors. Statues, thin columns, enemies and Lara herself are lit
   but cast no shadow.
-- Walls stop the light up to about 12 blocks from Lara: with *Reach* set higher, beyond that it goes through them.
+- Walls stop the light up to about 12 blocks from Lara. With *Reach* set higher, the light goes through walls beyond that distance.
 - A shut gate stops the light even if it is made of bars. Where two rooms overlap, a little light can get from one to the other.
-- The light is not reflected by water, and does not light things drawn as flat pictures, such as flames and splashes.
-- Enemies do not notice the flashlight.
+- Water does not reflect the light, and things drawn as flat pictures, such as flames and splashes, are not lit.
+- Enemies do not notice the flashlight: it changes only what you see, not how the game plays.
 
 ## How it works
 

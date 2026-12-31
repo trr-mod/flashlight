@@ -14,7 +14,7 @@
 #include "gl.h"
 #include "walls.h"
 
-TRML_MOD("flashlight", "Flashlight", "1.1.0", "TRR Mod", TRML_GAME_TR1 | TRML_GAME_TR2 | TRML_GAME_TR3, TRML_BUILD_STEAM | TRML_BUILD_GOG)
+TRML_MOD("flashlight", "Flashlight", "1.1.1", "TRR Mod", TRML_GAME_TR1 | TRML_GAME_TR2 | TRML_GAME_TR3, TRML_BUILD_STEAM | TRML_BUILD_GOG)
 
 namespace {
 
@@ -165,8 +165,8 @@ bool mod_init(trml::Mod& mod) {
     mod.heading("The lamp");
     g_shoulder = mod.choice("shoulder", "Shoulder", {"Left", "Right"}, 0, {.desc = "The strap it is fixed to."});
     g_bright = mod.slider("bright", "Brightness", {25, 200, 5, 0, "%"}, 100);
-    g_reach = mod.slider("reach", "Reach (blocks)", {4, 20, 1, 0, ""}, 12, {.desc = "How far the beam gets. A block is as long as the big cubes Lara climbs."});
-    g_sides = mod.slider("sides", "Light to the sides", {0, 100, 5, 0, "%"}, 30, {.desc = "The weak light round the beam."});
+    g_reach = mod.slider("reach", "Reach (blocks)", {4, 20, 1, 0, ""}, 12, {.desc = "How far the beam reaches. A block is as long as the big cubes Lara climbs."});
+    g_sides = mod.slider("sides", "Light to the sides", {0, 100, 5, 0, "%"}, 30, {.desc = "The faint glow around the beam."});
     g_colour = mod.choice("colour", "Colour", {"Warm", "Neutral", "Cold", "Red", "Green", "Blue", "Purple"}, 1);
     g_follow = mod.toggle("follow", "Follows the view up and down", true, {.desc = "The lamp tilts with the camera. Off: it only moves with Lara."});
     g_walls = mod.toggle("walls", "Walls stop the light", true, {.desc = "Off: the light goes through walls. Try it if there are dark patches where there should be none."});
