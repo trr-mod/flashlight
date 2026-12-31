@@ -17,16 +17,16 @@ static std::map<std::string, double> g_values;
 static std::map<std::string, TrmlRow> g_rows;
 static std::string g_text;
 static bool g_in_level = true;
-static uint32_t g_which = 0;
+static uint32_t g_which = 0, g_build = TRML_BUILD_STEAM;
 static std::vector<uint8_t> g_memory;
 static TrmlTickFn g_tick;
 static int g_synced = 0, g_frac = 0;
 template <class T> static void poke(size_t at, T v) { memcpy(&g_memory[at], &v, sizeof v); }
 
-static int run(uint32_t which) {
-    g_which = which;
+static int run(uint32_t which, uint32_t build) {
+    g_which = which, g_build = build;
     g_memory.assign(0x600000, 0);
-    const tomb::Game& g = tomb::game(which);
+    const tomb::Game& g = tomb::game(which, build);
     static uint8_t table[0x1000], lara[0x1000], room[tomb::ROOM_SIZE], sectors[9 * tomb::SECTOR_STRIDE];
     static const uint16_t data[2] = {};
     int (*end)(int32_t*) = [](int32_t* f) { return ++g_synced, *f = g_frac, 2; };
@@ -54,6 +54,7 @@ static int run(uint32_t which) {
     h.on_tick = [](TrmlMod*, TrmlTickFn f, void*) { g_tick = f; return 1; };
     h.in_level = []() { return int(g_in_level); };
     h.game = []() { return g_which; };
+    h.build = []() { return g_build; };
     h.game_base = []() { return g_memory.data(); };
     CHECK(trml_mod_init(&h, nullptr) == 1);
     CHECK(g_rows["key"].value == 'F' && g_values["on"] == 0 && (g_rows["on"].flags & TRML_SESSION));
@@ -105,4 +106,8 @@ static int run(uint32_t which) {
     return finish();
 }
 
-int main(int argc, char** argv) { return argc == 2 ? run(argv[1][0] == '3' ? TRML_GAME_TR3 : argv[1][0] == '2' ? TRML_GAME_TR2 : TRML_GAME_TR1) : 2; }
+// play_test <the game: 1, 2, 3> [gog]: with the addresses of Steam's game, or of GOG's
+int main(int argc, char** argv) {
+    if (argc != 2 && argc != 3) return 2;
+    return run(argv[1][0] == '3' ? TRML_GAME_TR3 : argv[1][0] == '2' ? TRML_GAME_TR2 : TRML_GAME_TR1, argc == 3 ? TRML_BUILD_GOG : TRML_BUILD_STEAM);
+}

@@ -1,8 +1,11 @@
 // What the mod knows of each game: addresses in its DLL (offsets from where it is loaded). The structures behind them are the same
 // in the three games. For Steam build 25209630: tomb1.dll with SHA-256 979990f9...1687, tomb2.dll with c91e8fe7...3d1a, tomb3.dll
-// with 067a1861...2e30; the loader starts no mod with any other build.
+// with 067a1861...2e30; and for GOG build 60089001912254513: 5bb06d27...2d3b, 961b9e39...ee46, 76f41250...b964. The loader starts no
+// mod with any other build.
 // TR1's come from Tomb Raider Remastered Remastered (src/game_tr1.h; linerec, MIT), found there by reverse engineering; those
 // of TR2 and TR3 were found by comparing the DLLs, which are built from much the same code.
+// GOG's game is the same code built into other files: the structures are the same, the addresses are not. Its own were found by
+// comparing its DLLs with Steam's, function by function, and checked against the names in the PDB files it comes with.
 #pragma once
 #include <cstdint>
 
@@ -67,6 +70,29 @@ struct Game {
 inline constexpr Game TR1 = {TRML_GAME_TR1, 0x33EA90, 0x420D70, 0x420C30, 0x420D68, 0x420A60, 0x420D78, 57, 0x420C40, 0x420C50, 0x2CB8D8};
 inline constexpr Game TR2 = {TRML_GAME_TR2, 0x37CBB0, 0x434EB0, 0x434D30, 0x45EEE0, 0x434B58, 0x532700, 106, 0x434E20, 0x434E30, 0x309A58};
 inline constexpr Game TR3 = {TRML_GAME_TR3, 0x3D6AD0, 0x496C58, 0x495E30, 0x496D00, 0x495C58, 0x4C0D28, 131, 0x496C80, 0x496C90, 0x363904};
-constexpr const Game& game(uint32_t bit) { return bit == TRML_GAME_TR3 ? TR3 : bit == TRML_GAME_TR2 ? TR2 : TR1; }
+// GOG's: all but the addresses is as in Steam's.
+inline constexpr Game TR1_GOG = [] {
+    Game g = TR1;
+    g.lara_item = 0x33DB50; g.iface = 0x41FE30; g.room_count = 0x41FCF0; g.rooms = 0x41FE28; g.floor_data = 0x41FB20; g.items = 0x41FE38;
+    g.camera_pos = 0x41FD00; g.camera_target = 0x41FD10; g.frame_frac = 0x2CA998;
+    return g;
+}();
+inline constexpr Game TR2_GOG = [] {
+    Game g = TR2;
+    g.lara_item = 0x37BC70; g.iface = 0x433F70; g.room_count = 0x433DF0; g.rooms = 0x45DFA0; g.floor_data = 0x433C18; g.items = 0x5317C0;
+    g.camera_pos = 0x433EE0; g.camera_target = 0x433EF0; g.frame_frac = 0x308B18;
+    return g;
+}();
+inline constexpr Game TR3_GOG = [] {
+    Game g = TR3;
+    g.lara_item = 0x3D3B90; g.iface = 0x493D18; g.room_count = 0x492EF0; g.rooms = 0x493DC0; g.floor_data = 0x492D18; g.items = 0x4BDDE8;
+    g.camera_pos = 0x493D40; g.camera_target = 0x493D50; g.frame_frac = 0x3609C4;
+    return g;
+}();
+// The one that runs: trml::game() and trml::build() say which.
+constexpr const Game& game(uint32_t bit, uint32_t build) {
+    const bool gog = build == TRML_BUILD_GOG;
+    return bit == TRML_GAME_TR3 ? (gog ? TR3_GOG : TR3) : bit == TRML_GAME_TR2 ? (gog ? TR2_GOG : TR2) : (gog ? TR1_GOG : TR1);
+}
 
 }  // namespace tomb

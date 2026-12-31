@@ -6,13 +6,13 @@ Requires [TRR Mod: Loader](https://github.com/trr-mod/loader).
 
 <p align="center"><img src="docs/flashlight.gif" width="886" alt="Lara switches the flashlight off and on in Lost Valley, then runs down the corridor, with the new and with the classic graphics side by side"></p>
 
-Version 1.0.0. For the Steam version of the game on Windows (build 25209630).
+Version 1.1.0. For the Steam and GOG versions of the game on Windows (Steam build 25209630, GOG build 60089001912254513).
 
 **[Download](https://github.com/trr-mod/flashlight/releases/latest)** · [Install](#install) · [Use](#use) · [Limits](#limits) · [How it works](#how-it-works)
 
 ## Install
 
-You need [TRR Mod: Loader](https://github.com/trr-mod/loader) **1.0.0 or later** installed first. Then, with the game closed:
+You need [TRR Mod: Loader](https://github.com/trr-mod/loader) **1.1.0 or later** installed first. Then, with the game closed:
 
 1. Download the zip from [Releases](https://github.com/trr-mod/flashlight/releases/latest) and extract it anywhere outside the game's folder.
 2. Copy the contents of `dist\1` into the game's folder `1` for Tomb Raider I, `dist\2` into `2` for II and `dist\3` into `3` for III: you only
