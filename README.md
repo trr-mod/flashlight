@@ -34,6 +34,8 @@ the menu (F11):
 
 <p align="center"><img src="docs/colours.gif" width="640" alt="The flashlight's page in the menu: the light goes through its seven colours"></p>
 
+<p align="center"><img src="docs/colours-pair.gif" width="886" alt="The seven colours of the light, with the new and with the classic graphics side by side"></p>
+
 | Setting | |
 |---|---|
 | Light | switches the lamp on and off, like its key |
@@ -47,6 +49,8 @@ the menu (F11):
 | Walls stop the light | off, the light goes through walls: try it if you see dark patches where there should be none |
 | Click of the switch | how loud the click is; 0% = no sound |
 | State | says whether the light could be added to the game's graphics; if it could not, `loader.log` says why |
+
+<p align="center"><img src="docs/swim.gif" width="640" alt="Lara swims through a dark flooded tunnel with the flashlight on, first with the new and then with the classic graphics"></p>
 
 The first time you enter a level, the game may freeze for a second or two while the graphics card prepares the light. After that it is
 remembered, until the graphics driver, the game or the mod is updated.
