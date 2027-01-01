@@ -139,8 +139,9 @@ commits since the last version. A push that does not change the version publishe
 
 ## Credits
 
-Part of the addresses of Tomb Raider I come from [Tomb Raider Remastered Remastered](https://github.com/linerec/tr1-remastered-remastered) by
-[linerec](https://github.com/linerec) (MIT). Thank you for publishing it as open source!
+This mod started from the flashlight of [Tomb Raider Remastered Remastered](https://github.com/linerec/tr1-remastered-remastered) by
+[linerec](https://github.com/linerec), which was written for Tomb Raider I. Here it is extended, to Tomb Raider II and III as well, and made
+into a stand-alone mod. Part of the addresses of Tomb Raider I come from that project too. Thank you for publishing it as open source!
 
 ## Licence
 
