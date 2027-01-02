@@ -1,11 +1,15 @@
 // What the mod knows of each game: addresses in its DLL (offsets from where it is loaded). The structures behind them are the same
 // in the three games. For Steam build 25209630: tomb1.dll with SHA-256 979990f9...1687, tomb2.dll with c91e8fe7...3d1a, tomb3.dll
-// with 067a1861...2e30; and for GOG build 60089001912254513: 5bb06d27...2d3b, 961b9e39...ee46, 76f41250...b964. The loader starts no
-// mod with any other build.
+// with 067a1861...2e30; for GOG build 60089001912254513: 5bb06d27...2d3b, 961b9e39...ee46, 76f41250...b964; and for the Gold Edition
+// 1.5.3: 409a9010...a4cf, 81257977...914c, 26590be8...6d6b. The loader starts no mod with any other build.
 // TR1's come from Tomb Raider Remastered Remastered (src/game_tr1.h; linerec, MIT), found there by reverse engineering; those
 // of TR2 and TR3 were found by comparing the DLLs, which are built from much the same code.
 // GOG's game is the same code built into other files: the structures are the same, the addresses are not. Its own were found by
 // comparing its DLLs with Steam's, function by function, and checked against the names in the PDB files it comes with.
+// The Gold Edition is a mod that replaces the three DLLs and the exe with its own: Steam's files with its code added behind them.
+// Its tomb1.dll is Steam's of this build, so that everything is where it is there; its tomb2.dll and tomb3.dll are those of an
+// older one (July 2026), with other addresses: found by comparing them with Steam's and with GOG's, which had to agree. It also
+// brings shaders of its own: what the light needs of them is in shaders.cpp and gl.cpp.
 #pragma once
 #include <cstdint>
 
@@ -89,10 +93,26 @@ inline constexpr Game TR3_GOG = [] {
     g.camera_pos = 0x493D40; g.camera_target = 0x493D50; g.frame_frac = 0x3609C4;
     return g;
 }();
+// The Gold Edition's: Tomb Raider I is where Steam's has it, II and III are not.
+inline constexpr Game TR1_GOLD = TR1;
+inline constexpr Game TR2_GOLD = [] {
+    Game g = TR2;
+    g.lara_item = 0x37AE30; g.iface = 0x433130; g.room_count = 0x432FB0; g.rooms = 0x45D160; g.floor_data = 0x432DD8; g.items = 0x530980;
+    g.camera_pos = 0x4330A0; g.camera_target = 0x4330B0; g.frame_frac = 0x307CD8;
+    return g;
+}();
+inline constexpr Game TR3_GOLD = [] {
+    Game g = TR3;
+    g.lara_item = 0x3D4D30; g.iface = 0x494EB8; g.room_count = 0x494090; g.rooms = 0x494F60; g.floor_data = 0x493EB8; g.items = 0x4BEF88;
+    g.camera_pos = 0x494EE0; g.camera_target = 0x494EF0; g.frame_frac = 0x361B64;
+    return g;
+}();
 // The one that runs: trml::game() and trml::build() say which.
 constexpr const Game& game(uint32_t bit, uint32_t build) {
-    const bool gog = build == TRML_BUILD_GOG;
-    return bit == TRML_GAME_TR3 ? (gog ? TR3_GOG : TR3) : bit == TRML_GAME_TR2 ? (gog ? TR2_GOG : TR2) : (gog ? TR1_GOG : TR1);
+    const bool gog = build == TRML_BUILD_GOG, gold = build == TRML_BUILD_GOLD;
+    return bit == TRML_GAME_TR3   ? (gog ? TR3_GOG : gold ? TR3_GOLD : TR3)
+           : bit == TRML_GAME_TR2 ? (gog ? TR2_GOG : gold ? TR2_GOLD : TR2)
+                                  : (gog ? TR1_GOG : gold ? TR1_GOLD : TR1);
 }
 
 }  // namespace tomb

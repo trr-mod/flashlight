@@ -14,7 +14,8 @@
 #include "gl.h"
 #include "walls.h"
 
-TRML_MOD("flashlight", "Flashlight", "1.1.1", "TRR Mod", TRML_GAME_TR1 | TRML_GAME_TR2 | TRML_GAME_TR3, TRML_BUILD_STEAM | TRML_BUILD_GOG)
+TRML_MOD("flashlight", "Flashlight", "1.2.0", "TRR Mod", TRML_GAME_TR1 | TRML_GAME_TR2 | TRML_GAME_TR3,
+         TRML_BUILD_STEAM | TRML_BUILD_GOG | TRML_BUILD_GOLD)
 
 namespace {
 

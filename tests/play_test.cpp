@@ -106,8 +106,10 @@ static int run(uint32_t which, uint32_t build) {
     return finish();
 }
 
-// play_test <the game: 1, 2, 3> [gog]: with the addresses of Steam's game, or of GOG's
+// play_test <the game: 1, 2, 3> [gog | gold]: with the addresses of Steam's game, of GOG's, or of the Gold Edition
 int main(int argc, char** argv) {
     if (argc != 2 && argc != 3) return 2;
-    return run(argv[1][0] == '3' ? TRML_GAME_TR3 : argv[1][0] == '2' ? TRML_GAME_TR2 : TRML_GAME_TR1, argc == 3 ? TRML_BUILD_GOG : TRML_BUILD_STEAM);
+    const uint32_t build = argc == 2 ? TRML_BUILD_STEAM : !strcmp(argv[2], "gog") ? TRML_BUILD_GOG : !strcmp(argv[2], "gold") ? TRML_BUILD_GOLD : 0;
+    if (!build) return 2;
+    return run(argv[1][0] == '3' ? TRML_GAME_TR3 : argv[1][0] == '2' ? TRML_GAME_TR2 : TRML_GAME_TR1, build);
 }

@@ -30,9 +30,9 @@ if (-not $Test) { exit 0 }
 $scratch = "$PSScriptRoot\build\run-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 New-Item -ItemType Directory $scratch | Out-Null
 function Skip($what) { Write-Host "SKIPPED: $what" -ForegroundColor Yellow }
-$supported = @{ 1 = '979990F9', '5BB06D27'; 2 = 'C91E8FE7', '961B9E39'; 3 = '067A1861', '76F41250' }   # the games the mod is made for: how the SHA-256 of the supported builds starts, Steam's and GOG's
+$supported = @{ 1 = '979990F9', '5BB06D27', '409A9010'; 2 = 'C91E8FE7', '961B9E39', '81257977'; 3 = '067A1861', '76F41250', '26590BE8' }   # the games the mod is made for: how the SHA-256 of the supported builds starts, Steam's, GOG's and the Gold Edition's
 $runs = @()
-foreach ($n in 1, 2, 3) { $runs += , @("play-$n", 'play', @("$n")); $runs += , @("play-$n-gog", 'play', @("$n", 'gog')) }   # (with the addresses of each build)
+foreach ($n in 1, 2, 3) { $runs += , @("play-$n", 'play', @("$n")); foreach ($b in 'gog', 'gold') { $runs += , @("play-$n-$b", 'play', @("$n", $b)) } }   # (with the addresses of each build)
 foreach ($n in $supported.Keys | Sort-Object) {
     # (with a loader installed the game's own file is tombN_orig.dll)
     $dll = @("$Game\$n\tomb${n}_orig.dll", "$Game\$n\tomb$n.dll") | Where-Object { Test-Path $_ } |

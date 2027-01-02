@@ -98,16 +98,22 @@ bool word(char c) { return isalnum(static_cast<unsigned char>(c)) || c == '_'; }
 bool add_light(std::string& vertex, std::string& fragment) {
     std::string v = vertex, f = fragment;
     const size_t main = f.find("void main()"), out = f.find("out vec4 fragColor;");
+    // With the Gold Edition's retro filter a geometry shader is between the two, which hands on what the vertex shader gives under
+    // names of its own: the pixels then read gPos, gNormal and gLight.
+    const std::string from = f.find("in vec3 gPos;") != std::string::npos ? "g" : "v", pos = from + "Pos", lit = from + "Light.xyz";
     if (main == std::string::npos || out == std::string::npos || out > main || f.find("uTorch") != std::string::npos ||
-        f.find("in vec3 vPos;") == std::string::npos || f.find("uniform vec4 uViewMatrix[4];") == std::string::npos)
+        f.find("in vec3 " + pos + ";") == std::string::npos || f.find("uniform vec4 uViewMatrix[4];") == std::string::npos)
         return false;
-    const bool normal = f.find("vec3 normal = normalize(vNormal);", main) != std::string::npos;
+    // (the Gold Edition's own shaders are the game's with the blanks taken out)
+    const bool normal = f.find("vec3 normal = normalize(" + from + "Normal);", main) != std::string::npos ||
+                        f.find("vec3 normal=normalize(" + from + "Normal);", main) != std::string::npos;
     bool done = false;
     if (normal) {
         // The new graphics add up their lights, then: d.xyz *= (pow(max((l), ...    d.xyz *= (light + color) * 2.0;
-        for (const char* sum : {"l", "light"})
-            done = done || replace(f, std::string("d.xyz *= (pow(max((") + sum + ")", std::string(sum) + " += torch_light(vPos, normal);\n    d.xyz *= (pow(max((" + sum + ")", main);
-        done = done || replace(f, "d.xyz *= (light + color) * 2.0;", "light += torch_light(vPos, normal);\n    d.xyz *= (light + color) * 2.0;", main);
+        for (const char* times : {"d.xyz *= (pow(max((", "d.xyz*=(pow(max(("})
+            for (const char* sum : {"l", "light"})
+                done = done || replace(f, std::string(times) + sum + ")", std::string(sum) + " += torch_light(" + pos + ", normal);\n    " + times + sum + ")", main);
+        done = done || replace(f, "d.xyz *= (light + color) * 2.0;", "light += torch_light(" + pos + ", normal);\n    d.xyz *= (light + color) * 2.0;", main);
     } else {
         // The classic ones have their light in the corners, for colours as they are shown, and tell the pixels no place: here it is
         // added, and which way the face looks comes from it.
@@ -115,11 +121,11 @@ bool add_light(std::string& vertex, std::string& fragment) {
         done = in != std::string::npos && v.find("vPos =", in) == std::string::npos && v.find("out vec3 vPos;") != std::string::npos &&
                v.find("vec4 p = vec4(dot(uModelMatrix[0]", in) != std::string::npos &&
                replace(v, "gl_Position =", "vPos = p.xyz;\n\tgl_Position =", in) &&
-               replace(f, "d.xyz *= vLight.xyz;",
-                       "vec3 face = cross(dFdx(vPos), dFdy(vPos));\n"
-                       "    face *= (dot(face, vPos) > 0.0 ? -1.0 : 1.0) / max(length(face), 0.000001);\n"
-                       "    vec3 torch = torch_light(vPos, face) * 2.0;\n"
-                       "    d.xyz *= torch == vec3(0.0) ? vLight.xyz : pow(pow(max(vLight.xyz, vec3(0.0)), vec3(2.2)) + torch, vec3(1.0 / 2.2));", main);
+               replace(f, "d.xyz *= " + lit + ";",
+                       "vec3 face = cross(dFdx(" + pos + "), dFdy(" + pos + "));\n"
+                       "    face *= (dot(face, " + pos + ") > 0.0 ? -1.0 : 1.0) / max(length(face), 0.000001);\n"
+                       "    vec3 torch = torch_light(" + pos + ", face) * 2.0;\n"
+                       "    d.xyz *= torch == vec3(0.0) ? " + lit + " : pow(pow(max(" + lit + ", vec3(0.0)), vec3(2.2)) + torch, vec3(1.0 / 2.2));", main);
     }
     if (!done) return false;
     std::string light = kLight;

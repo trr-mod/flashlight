@@ -14,7 +14,7 @@ namespace {
 
 using GLenum = unsigned;
 using GLuint = unsigned;
-constexpr GLenum FRAGMENT_SHADER = 0x8B30, VERTEX_SHADER = 0x8B31, SHADER_TYPE = 0x8B4F, DELETE_STATUS = 0x8B80, COMPILE_STATUS = 0x8B81,
+constexpr GLenum FRAGMENT_SHADER = 0x8B30, VERTEX_SHADER = 0x8B31, GEOMETRY_SHADER = 0x8DD9, SHADER_TYPE = 0x8B4F, DELETE_STATUS = 0x8B80, COMPILE_STATUS = 0x8B81,
                  LINK_STATUS = 0x8B82, SOURCE_LENGTH = 0x8B88, ACTIVE_UNIFORMS = 0x8B86, ACTIVE_ATTRIBUTES = 0x8B89, CURRENT_PROGRAM = 0x8B8D;
 constexpr GLuint kLastName = 4096;                 // the names of its programs are small numbers
 
@@ -225,18 +225,21 @@ Done light_up(GLuint p) {
     const int before = api.GetUniformLocation(p, "uTorch[0]");
     if (before >= 0) return g_programs.push_back({p, before}), Done::lit;
 
-    GLuint old[8] = {};
-    int n = 0;
-    api.GetAttachedShaders(p, 8, &n, old);
+    // Its two shaders. (With the Gold Edition's retro filter the classic ones have a geometry shader between them: that one stays.)
+    GLuint all[8] = {}, old[2] = {}, between = 0;
+    int n = 0, two = 0;
+    api.GetAttachedShaders(p, 8, &n, all);
     std::string vertex, fragment;
     for (int i = 0; i < n; ++i) {
         int type = 0;
-        api.GetShaderiv(old[i], SHADER_TYPE, &type);
-        if (type == static_cast<int>(VERTEX_SHADER) && vertex.empty()) vertex = source_of(old[i]);
-        else if (type == static_cast<int>(FRAGMENT_SHADER) && fragment.empty()) fragment = source_of(old[i]);
+        api.GetShaderiv(all[i], SHADER_TYPE, &type);
+        if (type == static_cast<int>(GEOMETRY_SHADER) && !between) between = all[i];
+        else if (two == 2) return Done::other;
+        else if (type == static_cast<int>(VERTEX_SHADER) && vertex.empty()) vertex = source_of(all[i]), old[two++] = all[i];
+        else if (type == static_cast<int>(FRAGMENT_SHADER) && fragment.empty()) fragment = source_of(all[i]), old[two++] = all[i];
         else return Done::other;
     }
-    if (n != 2 || !shaders::add_light(vertex, fragment)) return Done::other;
+    if (two != 2 || !shaders::add_light(vertex, fragment)) return Done::other;
 
     std::vector<shaders::Place> places;
     const std::vector<Uniform> uniforms = uniforms_of(p, &places);
@@ -250,13 +253,14 @@ Done light_up(GLuint p) {
     const GLuint trial = api.CreateProgram();
     api.AttachShader(trial, v);
     api.AttachShader(trial, f);
+    if (between) api.AttachShader(trial, between);
     bool ok = link(trial, uniforms, attributes) && api.GetUniformLocation(trial, "uTorch[0]") >= 0;
     api.DeleteProgram(trial);
     if (ok) {
         const GLuint keep = api.CreateProgram();   // (a shader the game has deleted lives as long as it is attached to something)
-        for (int i = 0; i < n; ++i) {
-            api.AttachShader(keep, old[i]);
-            api.DetachShader(p, old[i]);
+        for (const GLuint s : old) {
+            api.AttachShader(keep, s);
+            api.DetachShader(p, s);
         }
         api.AttachShader(p, v);
         api.AttachShader(p, f);
@@ -267,7 +271,7 @@ Done light_up(GLuint p) {
         else {
             api.DetachShader(p, v);
             api.DetachShader(p, f);
-            for (int i = 0; i < n; ++i) api.AttachShader(p, old[i]);
+            for (const GLuint s : old) api.AttachShader(p, s);
             if (!link(p, uniforms, attributes)) trml::log("graphics: program %u could not be put back as it was", p);
         }
         give_back(p, uniforms);
